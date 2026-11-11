@@ -12,7 +12,7 @@
     "Site Access (OAuth2)": "Site Access (OAuth2)",
     "oauthStep1": "1. Cree una cuenta en el portal para desarrolladores de SolarEdge y una aplicación Site Access con el scope SITE_DATA. Use la Redirect URI de abajo para la aplicación.",
     "oauthStep2": "2. Introduzca el Client ID y el Client secret de la aplicación y guarde.",
-    "oauthStep3": "3. Abra el enlace de autorización, inicie sesión en SolarEdge y conceda el acceso.",
+    "oauthStep3": "3. Abra el enlace de autorización, inicie sesión con su cuenta del SolarEdge Monitoring Portal y conceda el acceso.",
     "oauthStep4": "4. El navegador se redirige a la Redirect URI (es posible que la página no cargue). Copie la URL completa de la barra de direcciones en este campo y guarde.",
     "oauthRenew": "Si la autorización caduca, repita los pasos 3 y 4.",
     "SolarEdge developer portal": "Portal para desarrolladores de SolarEdge",

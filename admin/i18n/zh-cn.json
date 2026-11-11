@@ -12,7 +12,7 @@
     "Site Access (OAuth2)": "Site Access (OAuth2)",
     "oauthStep1": "1. 在 SolarEdge 开发者门户注册账户，并创建一个 scope 为 SITE_DATA 的 Site Access 应用。应用的 Redirect URI 请使用下方的地址。",
     "oauthStep2": "2. 填写应用的 Client ID 和 Client secret 并保存。",
-    "oauthStep3": "3. 打开授权链接，登录 SolarEdge 并授予访问权限。",
+    "oauthStep3": "3. 打开授权链接，使用 SolarEdge Monitoring Portal 账户登录并授予访问权限。",
     "oauthStep4": "4. 浏览器会被重定向到 Redirect URI（页面可能无法加载）。将地址栏中的完整 URL 复制到此字段并保存。",
     "oauthRenew": "如果授权过期，请重复步骤 3 和 4。",
     "SolarEdge developer portal": "SolarEdge 开发者门户",

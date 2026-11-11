@@ -49,7 +49,7 @@ v1 api keys do not work with v2.
    (e.g. `http://192.168.1.10:8081/`), then the browser opens admin after granting access
    instead of an error page. The redirect URI in the app and in the instance settings must be identical.
 2. Enter client id and client secret of the application in the instance settings and save.
-3. Copy the authorization link shown in the instance settings, open it in your browser, log in and grant access.
+3. Copy the authorization link shown in the instance settings, open it in your browser, log in with your SolarEdge Monitoring Portal account and grant access.
 4. The browser is redirected to the redirect URI (the page may fail to load). Copy the complete URL from the
    address bar into the field "Authorization code or redirect URL" and save. Authorization codes expire quickly,
    the instance runs right after saving and requests the tokens.

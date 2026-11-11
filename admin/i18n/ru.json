@@ -12,7 +12,7 @@
     "Site Access (OAuth2)": "Site Access (OAuth2)",
     "oauthStep1": "1. Создайте учётную запись на портале разработчиков SolarEdge и приложение Site Access с областью SITE_DATA. Используйте для приложения Redirect URI, указанный ниже.",
     "oauthStep2": "2. Введите Client ID и Client secret приложения и сохраните.",
-    "oauthStep3": "3. Откройте ссылку авторизации, войдите в SolarEdge и разрешите доступ.",
+    "oauthStep3": "3. Откройте ссылку авторизации, войдите с учётной записью SolarEdge Monitoring Portal и разрешите доступ.",
     "oauthStep4": "4. Браузер будет перенаправлен на Redirect URI (страница может не загрузиться). Скопируйте полный URL из адресной строки в это поле и сохраните.",
     "oauthRenew": "Если срок авторизации истёк, повторите шаги 3 и 4.",
     "SolarEdge developer portal": "Портал разработчиков SolarEdge",
