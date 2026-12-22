@@ -291,6 +291,106 @@
         "def": ""
       },
       "native": {}
+    },
+    {
+      "_id": "info.credits",
+      "type": "channel",
+      "common": {
+        "name": "SolarEdge API credits of the developer account"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.left",
+      "type": "state",
+      "common": {
+        "name": "Credits left until API calls are blocked",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.allocated",
+      "type": "state",
+      "common": {
+        "name": "Credits of the billing cycle",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.consumed",
+      "type": "state",
+      "common": {
+        "name": "Credits used in the billing cycle",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.tier",
+      "type": "state",
+      "common": {
+        "name": "SolarEdge plan",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.cycleEnd",
+      "type": "state",
+      "common": {
+        "name": "Credits renew on",
+        "type": "string",
+        "role": "date",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.projectedDepletion",
+      "type": "state",
+      "common": {
+        "name": "Credits run out on (at the current rate of use)",
+        "type": "string",
+        "role": "date",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.credits.mode",
+      "type": "state",
+      "common": {
+        "name": "API calls made",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": "normal",
+        "states": {
+          "normal": "all data",
+          "noPowerFlow": "no power flow, credits would run out",
+          "paused": "paused, credits used up"
+        }
+      },
+      "native": {}
     }
   ]
 }

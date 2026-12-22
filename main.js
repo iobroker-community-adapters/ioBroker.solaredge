@@ -23,6 +23,7 @@ const {
     monthAndYear,
     isDaylight,
 } = require('./lib/energy');
+const { parseCredits, creditMode } = require('./lib/credits');
 const adapterName = require('./package.json').name.split('.')[1];
 
 /**
@@ -37,6 +38,7 @@ let siteid;
 const CACHE_STATE = 'info.energyToday';
 // month, year and lifetime energy until midnight
 const BASE_STATE = 'info.energyBase';
+const API_URL = 'https://monitoringapi.solaredge.com/v2';
 
 /**
  * @typedef {object} BaseValues month, year and lifetime energy until midnight in Wh
@@ -150,6 +152,58 @@ async function getLocation() {
 }
 
 /**
+ * Reads the credit balance of the developer account (the call costs no credits),
+ * updates the states info.credits.* and decides which calls to make.
+ *
+ * @param {SolarEdgeAuth} auth provides the auth header
+ * @returns {Promise<import('./lib/credits').CreditMode>} calls to make; 'normal' if the balance is not available
+ */
+async function checkCredits(auth) {
+    let response;
+    try {
+        response = await apiGet(auth, `${API_URL}/accounts/credits`);
+    } catch (error) {
+        if (error instanceof AuthError) {
+            throw error;
+        }
+        // e.g. 404 for accounts without a credit balance; the data is read anyway
+        adapter.log.debug(`No credit balance: ${describeError(error)}`);
+        return 'normal';
+    }
+    const credits = parseCredits(response.data);
+    if (!credits) {
+        return 'normal';
+    }
+    const cycleEnd = formatDate(new Date(credits.cycleEnd));
+    await adapter.setStateChangedAsync('info.credits.left', credits.left, true);
+    await adapter.setStateChangedAsync('info.credits.allocated', credits.allocated, true);
+    await adapter.setStateChangedAsync('info.credits.consumed', credits.consumed, true);
+    await adapter.setStateChangedAsync('info.credits.tier', credits.tier, true);
+    await adapter.setStateChangedAsync('info.credits.cycleEnd', cycleEnd, true);
+    await adapter.setStateChangedAsync('info.credits.projectedDepletion', credits.projectedDepletion, true);
+
+    const mode = creditMode(credits);
+    const previous = await adapter.getStateAsync('info.credits.mode');
+    if (((previous && previous.val) || 'normal') !== mode) {
+        // logged on changes only, the adapter runs on a schedule
+        if (mode === 'paused') {
+            adapter.log.warn(
+                `SolarEdge API credits used up (${credits.left} left), no API calls until the credits renew on ${cycleEnd}`,
+            );
+        } else if (mode === 'noPowerFlow') {
+            adapter.log.warn(
+                `SolarEdge API credits will run out on ${credits.projectedDepletion}, before they renew on ${cycleEnd}. ` +
+                    'Power flow is not read until there are enough credits again; consider a longer schedule.',
+            );
+        } else {
+            adapter.log.info('SolarEdge API credits are sufficient again, all data is read');
+        }
+        await adapter.setStateAsync('info.credits.mode', mode, true);
+    }
+    return mode;
+}
+
+/**
  * Fetches month, year and lifetime energy until midnight.
  *
  * @param {SolarEdgeAuth} auth provides the auth header
@@ -203,7 +257,7 @@ async function main() {
         }
         adapter.stop?.();
     } else {
-        const baseUrl = `https://monitoringapi.solaredge.com/v2/sites/${siteid}`;
+        const baseUrl = `${API_URL}/sites/${siteid}`;
         const auth = new SolarEdgeAuth({
             adapter,
             http: axios,
@@ -331,6 +385,20 @@ async function main() {
         // instances from before the option existed have no value: pause by default
         const daylight = adapter.config.pauseAtNight === false || isDaylight(now, ...(await getLocation()));
 
+        let credits = 'normal';
+        if (daylight) {
+            try {
+                credits = await checkCredits(auth);
+            } catch (error) {
+                if (error instanceof AuthError) {
+                    authFailed = true;
+                    adapter.log.error(error.message);
+                } else {
+                    adapter.log.error(`Cannot check the API credits: ${describeError(error)}`);
+                }
+            }
+        }
+
         if (!daylight) {
             // no production at night: save the credits
             adapter.log.debug('Night, no API calls');
@@ -339,6 +407,10 @@ async function main() {
             if (adapter.config.retrieveLastDayData && (!cache || cache.date !== today)) {
                 await adapter.setStateChangedAsync(`${siteid}.lastDayData`, 0, true);
             }
+        } else if (authFailed) {
+            // already logged
+        } else if (credits === 'paused') {
+            adapter.log.debug('No API credits left, no API calls');
         } else {
             try {
                 // one call per run: today's quarter hour energy, gives today's energy and the current power
@@ -401,7 +473,7 @@ async function main() {
             }
         }
 
-        if (adapter.config.currentPowerFlow && daylight && !authFailed) {
+        if (adapter.config.currentPowerFlow && daylight && !authFailed && credits === 'normal') {
             try {
                 const powerFlowResp = await apiGet(auth, `${baseUrl}/power-flow`);
                 const flow = parsePowerFlow(powerFlowResp.data);

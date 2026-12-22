@@ -73,6 +73,15 @@ That's about 1200 calls/month in summer (Germany) and fewer in winter. A schedul
 about 2300 calls/month in summer, more than the free tier allows. "Read current power flow" adds 1 call per run (about 2400 calls/month in summer with every 30 minutes),
 so with power flow on the free tier use a schedule of every hour.
 
+The adapter reads the credit balance of the developer account on every run (this call costs no credits)
+and shows it in `info.credits.*`: credits left, used and allocated, the plan, when the credits renew and
+the day they run out at the current rate of use. Since the balance is shared by all apps of the account,
+it also includes calls of other apps. To avoid running out of credits:
+- If the credits would run out before they renew, power flow is not read until there are enough credits again.
+- With 20 credits or fewer left, the adapter makes no more API calls until the credits renew.
+
+`info.credits.mode` shows which of these applies; a change is logged.
+
 ## Credits
 
 This adapter would not have been possible without the great work of @92lleo (https://github.com/92lleo), who wrote the code for the initial versions and released it to ioborker-community-adapters.
@@ -83,6 +92,7 @@ This adapter would not have been possible without the great work of @92lleo (htt
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (Garfonso) The SolarEdge API credits are shown in `info.credits.*`. Power flow, and if needed all calls, are paused before the credits run out.
 - (copilot) Adapter requires node.js >= 22.19.0 now
 ### 2.0.0 (2026-10-16)
 - (mcm1957) BREAKING: Adapter has been migrated to SolarEdge Monitoring API v2. A new API key must be generated at https://developer.solaredge.com/ — v1 keys are not valid in v2.
