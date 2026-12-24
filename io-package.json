@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "solaredge",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "news": {
       "2.1.0": {
         "en": "The SolarEdge API credits of the developer account are shown in info.credits.*. Power flow, and if needed all calls, are paused before the credits run out.\nThe setup steps say to log in with the account of the SolarEdge Monitoring Portal.\nDependencies have been updated.\nRequires Node.js >= 22.19.0",

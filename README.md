@@ -90,12 +90,12 @@ This adapter would not have been possible without the great work of @92lleo (htt
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.1.0 (2026-12-24)
 - (Garfonso) The SolarEdge API credits are shown in `info.credits.*`. Power flow, and if needed all calls, are paused before the credits run out.
 - (Garfonso) The setup steps say to log in with the account of the SolarEdge Monitoring Portal.
 - (Garfonso) Dependencies have been updated.
 - (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 2.0.0 (2026-10-16)
 - (mcm1957) BREAKING: Adapter has been migrated to SolarEdge Monitoring API v2. A new API key must be generated at https://developer.solaredge.com/ — v1 keys are not valid in v2.
 - (mcm1957) BREAKING: The `currentPowerFlow` feature now requires a Business Pro or Enterprise tier subscription at SolarEdge.
@@ -121,12 +121,6 @@ This adapter would not have been possible without the great work of @92lleo (htt
 * (bluefox) Added random seconds to the schedule
 * (bluefox) Updated packages
 * (bluefox) Allowed adapter execution by restart
-
-### 1.2.0 (2023-12-06)
-* (mcm1957) Adapter did not terminate in case of an exception. This has been fixed.
-* (mcm1957) A response timeout has been added to network calls.
-* (mcm1957) Adapter has been moved to iobroker-community-adapters organization
-* (mcm1957) Dependencies have been updated
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

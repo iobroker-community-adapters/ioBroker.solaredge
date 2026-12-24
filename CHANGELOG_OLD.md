@@ -1,4 +1,10 @@
 # Older changes
+## 1.2.0 (2023-12-06)
+* (mcm1957) Adapter did not terminate in case of an exception. This has been fixed.
+* (mcm1957) A response timeout has been added to network calls.
+* (mcm1957) Adapter has been moved to iobroker-community-adapters organization
+* (mcm1957) Dependencies have been updated
+
 ## 1.1.0 (2023-11-16)
 * (bluefox) Added the current power flow data
 
