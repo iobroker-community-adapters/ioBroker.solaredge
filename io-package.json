@@ -3,6 +3,19 @@
     "name": "solaredge",
     "version": "2.0.0",
     "news": {
+      "2.1.0": {
+        "en": "The SolarEdge API credits of the developer account are shown in info.credits.*. Power flow, and if needed all calls, are paused before the credits run out.\nThe setup steps say to log in with the account of the SolarEdge Monitoring Portal.\nDependencies have been updated.\nRequires Node.js >= 22.19.0",
+        "de": "Die SolarEdge-API-Credits des Entwicklerkontos werden in info.credits.* angezeigt. Leistungsfluss und bei Bedarf alle Abfragen werden pausiert, bevor die Credits aufgebraucht sind.\nDie Einrichtungsschritte weisen auf die Anmeldung mit dem Konto des SolarEdge Monitoring Portals hin.\nAbhängigkeiten wurden aktualisiert.\nBenötigt Node.js >= 22.19.0",
+        "ru": "Кредиты SolarEdge API аккаунта разработчика отображаются в info.credits.*. Поток мощности, а при необходимости и все запросы, приостанавливаются до того, как кредиты закончатся.\nВ шагах настройки указано, что входить нужно с аккаунтом портала SolarEdge Monitoring.\nЗависимости обновлены.\nТребуется Node.js >= 22.19.0",
+        "pt": "Os créditos da SolarEdge API da conta de desenvolvedor são mostrados em info.credits.*. O fluxo de energia e, se necessário, todas as chamadas são pausados antes de os créditos acabarem.\nOs passos de configuração indicam o login com a conta do SolarEdge Monitoring Portal.\nAs dependências foram atualizadas.\nRequer Node.js >= 22.19.0",
+        "nl": "De SolarEdge API-credits van het ontwikkelaarsaccount worden getoond in info.credits.*. Vermogensstroom en zo nodig alle aanroepen worden gepauzeerd voordat de credits op zijn.\nDe installatiestappen geven aan dat je inlogt met het account van het SolarEdge Monitoring Portal.\nAfhankelijkheden zijn bijgewerkt.\nVereist Node.js >= 22.19.0",
+        "fr": "Les crédits de l'API SolarEdge du compte développeur sont affichés dans info.credits.*. Le flux de puissance et, si nécessaire, tous les appels sont suspendus avant l'épuisement des crédits.\nLes étapes de configuration indiquent de se connecter avec le compte du portail SolarEdge Monitoring.\nLes dépendances ont été mises à jour.\nNécessite Node.js >= 22.19.0",
+        "it": "I crediti della SolarEdge API dell'account sviluppatore sono mostrati in info.credits.*. Il flusso di potenza e, se necessario, tutte le chiamate vengono sospesi prima che i crediti finiscano.\nI passaggi di configurazione indicano di accedere con l'account del portale SolarEdge Monitoring.\nLe dipendenze sono state aggiornate.\nRichiede Node.js >= 22.19.0",
+        "es": "Los créditos de la SolarEdge API de la cuenta de desarrollador se muestran en info.credits.*. El flujo de potencia y, si es necesario, todas las llamadas se pausan antes de que se agoten los créditos.\nLos pasos de configuración indican iniciar sesión con la cuenta del portal SolarEdge Monitoring.\nSe han actualizado las dependencias.\nRequiere Node.js >= 22.19.0",
+        "pl": "Kredyty SolarEdge API konta deweloperskiego są wyświetlane w info.credits.*. Przepływ mocy, a w razie potrzeby wszystkie wywołania, są wstrzymywane, zanim kredyty się wyczerpią.\nKroki konfiguracji wskazują logowanie kontem portalu SolarEdge Monitoring.\nZaktualizowano zależności.\nWymaga Node.js >= 22.19.0",
+        "uk": "Кредити SolarEdge API облікового запису розробника відображаються в info.credits.*. Потік потужності, а за потреби й усі запити, призупиняються до того, як кредити закінчаться.\nУ кроках налаштування вказано, що входити потрібно з обліковим записом порталу SolarEdge Monitoring.\nЗалежності оновлено.\nПотрібен Node.js >= 22.19.0",
+        "zh-cn": "开发者账户的 SolarEdge API 额度显示在 info.credits.* 中。在额度用完之前，会暂停功率流读取，必要时暂停所有调用。\n设置步骤中注明需使用 SolarEdge Monitoring 门户的账户登录。\n依赖项已更新。\n需要 Node.js >= 22.19.0"
+      },
       "2.0.0": {
         "en": "Switched to the SolarEdge Monitoring API v2 (v1 will be shut down on 2026-11-01). The adapter must be set up again after the update, see the README.\nLogin with your own SolarEdge app (OAuth2, client id and secret); the site id is taken from the redirect URL. An API key (Fleet Access) is still possible for installers.\nFewer API calls to stay within the free credits: default schedule every 30 minutes, no calls at night.\nPower flow adapted to v2, with new states for battery and grid status.\nRequires Node.js >= 22, js-controller >= 6.0.11 and admin >= 7.7.22",
         "de": "Umstellung auf die SolarEdge Monitoring API v2 (v1 wird am 01.11.2026 abgeschaltet). Der Adapter muss nach dem Update neu eingerichtet werden, siehe README.\nAnmeldung mit eigener SolarEdge-App (OAuth2, Client-ID und Secret); die Site-ID wird aus der Redirect-URL übernommen. Ein API-Key (Fleet Access) ist für Installateure weiterhin möglich.\nWeniger API-Aufrufe, um im kostenlosen Kontingent zu bleiben: Standard alle 30 Minuten, nachts keine Abfragen.\nLeistungsfluss an v2 angepasst, mit neuen States für Batterie- und Netzstatus.\nBenötigt Node.js >= 22, js-controller >= 6.0.11 und Admin >= 7.7.22",
@@ -80,19 +93,6 @@
         "pl": "Adapter nie zakończył się wyjątkiem. Zostało to ustalone.\nCzas reakcji został dodany do połączeń sieciowych.\nAdapter został przeniesiony do organizacji iobroker-kommunity-profit\nZależności zostały zaktualizowane",
         "uk": "Перехідник не розірвав у разі виключення. Це було виправлено.\nДо мережевих дзвінків додано час відповідей.\nПереміщено перехід на організацію iobroker-community-adapters\nОновлено залежність",
         "zh-cn": "在例外情况下,不终止制裁。 这已经确定。.\n在网络呼吁中增加了答复时间。.\n已经向加勒比采掘公司-社区组织道歉。\n已更新了属地"
-      },
-      "1.1.0": {
-        "en": "Added the current power flow data",
-        "de": "Stromflussdaten hinzugefügt",
-        "ru": "Добавлены текущие данные потока мощности",
-        "pt": "Adicionado os dados atuais do fluxo de energia",
-        "nl": "Voeg de stroomgegevens toe",
-        "fr": "Ajout des données de flux de courant",
-        "it": "Aggiunto i dati correnti di flusso di potenza",
-        "es": "Añadido el flujo de energía actual",
-        "pl": "Wprowadzono aktualne dane przepływu prądu",
-        "uk": "Додано дані поточного потоку живлення",
-        "zh-cn": "增加目前的电力流通数据"
       }
     },
     "messages": [
