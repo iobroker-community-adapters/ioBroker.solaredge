@@ -10,7 +10,7 @@
  */
 
 const utils = require('@iobroker/adapter-core');
-const axios = require('axios').default;
+const axios = require('axios');
 const { SolarEdgeAuth, AuthError, describeError, extractSiteId } = require('./lib/auth');
 const { formatDate, convertToWh, parsePowerFlow } = require('./lib/helpers');
 const {
@@ -81,7 +81,7 @@ function query(params) {
 /**
  * GET request against the v2 API. Retries once with a fresh access token on 401.
  *
- * @param {SolarEdgeAuth} auth provides the auth header
+ * @param {InstanceType<typeof SolarEdgeAuth>} auth provides the auth header
  * @param {string} url request URL
  * @returns {Promise<import('axios').AxiosResponse>} response
  */
@@ -155,7 +155,7 @@ async function getLocation() {
  * Reads the credit balance of the developer account (the call costs no credits),
  * updates the states info.credits.* and decides which calls to make.
  *
- * @param {SolarEdgeAuth} auth provides the auth header
+ * @param {InstanceType<typeof SolarEdgeAuth>} auth provides the auth header
  * @returns {Promise<import('./lib/credits').CreditMode>} calls to make; 'normal' if the balance is not available
  */
 async function checkCredits(auth) {
@@ -206,7 +206,7 @@ async function checkCredits(auth) {
 /**
  * Fetches month, year and lifetime energy until midnight.
  *
- * @param {SolarEdgeAuth} auth provides the auth header
+ * @param {InstanceType<typeof SolarEdgeAuth>} auth provides the auth header
  * @param {string} baseUrl API URL of the site
  * @param {Date} now current time
  * @param {number} todayEnergy today's energy in Wh, subtracted from the lifetime counter
@@ -225,6 +225,7 @@ async function fetchBase(auth, baseUrl, now, todayEnergy) {
             : null;
     const { month, year } = monthAndYear(monthResp && monthResp.data, now);
 
+    /** @type {number | null} */
     let lifetime = null;
     if (adapter.config.retrieveLastYearData) {
         const lifetimeResp = await apiGet(auth, `${baseUrl}/lifetime-energy`);
