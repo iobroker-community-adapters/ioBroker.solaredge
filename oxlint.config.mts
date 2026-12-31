@@ -2,15 +2,13 @@ import config from '@iobroker/ox-config';
 
 export default {
     ...config,
-    // files to exclude from linting
+    // more files to exclude from linting, hidden directories, build and dist are already in the default patterns
     ignorePatterns: [
-        '.claude/',
-        '.dev-server/',
-        '.vscode/',
+        ...config.ignorePatterns,
+        '/admin/',
+        '/test/',
         '**/*.test.js',
-        'test/**/*.js',
-        '*.config.mts',
-        'admin/',
+        '/*.config.*',
         '**/adapter-config.d.ts',
     ],
 };
