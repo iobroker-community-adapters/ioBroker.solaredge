@@ -90,6 +90,9 @@ This adapter would not have been possible without the great work of @92lleo (htt
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 ### 2.1.0 (2026-12-24)
 - (Garfonso) The SolarEdge API credits are shown in `info.credits.*`. Power flow, and if needed all calls, are paused before the credits run out.
 - (Garfonso) The setup steps say to log in with the account of the SolarEdge Monitoring Portal.
